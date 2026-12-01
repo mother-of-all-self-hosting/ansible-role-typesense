@@ -23,6 +23,8 @@ typesense_data_path: "{{ typesense_base_path }}/data"
 # renovate: datasource=docker depName=typesense/typesense
 typesense_version: "30.2"
 
+typesense_architecture: amd64
+
 typesense_uid: ""
 typesense_gid: ""
 

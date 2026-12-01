@@ -25,6 +25,13 @@
     - typesense_gid
     - typesense_environment_variables_api_key
 
+- name: Fail if Typesense architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ typesense_architecture }}`) which is not currently supported.
+      This Typesense role also does not support self-building yet, so it's not possible to make use of it.
+  when: "typesense_architecture not in ['amd64', 'arm64']"
+
 - name: Run if Traefik is enabled
   when: typesense_container_labels_traefik_enabled | bool
   block:
