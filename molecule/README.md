@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -56,6 +56,10 @@ Tests a standard Typesense installation, and then exercises the running instance
 - Typesense's database has to be under `typesense_data_path` on the host, and the indexed document has to still be searchable after `typesense.service` is restarted and the container re-created, which is the shape of what a version bump does to a running installation
 
 Note that `Restart=always` in the systemd unit makes even a container that crashes on every start report the service as `active`, so the checks above, rather than the state of the unit, are what establishes that Typesense works.
+
+### `default-stale-container`
+
+Tests that Typesense is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
